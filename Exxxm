@@ -1,0 +1,91 @@
+#include <iostream>
+
+using namespace std;
+
+// Interface
+class IPayment {
+public:
+    virtual void Pay(double amount) = 0;
+};
+
+// Credit Card Payment
+class CreditCardPayment : public IPayment {
+
+public:
+
+    void Pay(double amount) override {
+
+        cout
+            << "Processing credit card payment of "
+            << amount
+            << "..."
+            << endl;
+    }
+};
+
+// PayPal Payment
+class PayPalPayment : public IPayment {
+
+public:
+
+    void Pay(double amount) override {
+
+        cout
+            << "Processing PayPal payment of "
+            << amount
+            << "..."
+            << endl;
+    }
+};
+
+// Bank Transfer Payment
+class BankTransferPayment : public IPayment {
+
+public:
+
+    void Pay(double amount) override {
+
+        cout
+            << "Processing bank transfer payment of "
+            << amount
+            << "..."
+            << endl;
+    }
+};
+
+// Payment Processor
+class PaymentProcessor {
+
+public:
+
+    void ProcessPayment(
+        IPayment* payment,
+        double amount
+    ) {
+
+        payment->Pay(amount);
+    }
+};
+
+// Main
+int main() {
+
+    PaymentProcessor processor;
+
+    processor.ProcessPayment(
+        new CreditCardPayment(),
+        100
+    );
+
+    processor.ProcessPayment(
+        new PayPalPayment(),
+        200
+    );
+
+    processor.ProcessPayment(
+        new BankTransferPayment(),
+        300
+    );
+
+    return 0;
+}
